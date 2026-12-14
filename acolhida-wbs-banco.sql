@@ -50,6 +50,10 @@ create policy "coord sales"        on public.sales        for all to authenticat
 create policy "coord cheers"       on public.cheers       for select to authenticated using (true);
 create policy "coord config"       on public.config       for all to authenticated using (true) with check (true);
 
+-- permissões de tabela para a coordenação logada (as políticas acima continuam valendo)
+grant select, insert, update, delete on public.participants, public.sales, public.config to authenticated;
+grant select on public.cheers to authenticated;
+
 -- 3) RANKING PÚBLICO: só nomes e posições (sem quantidades) -----------
 create or replace function public.public_ranking()
 returns table (id uuid, name text, turma text, emoji text)
